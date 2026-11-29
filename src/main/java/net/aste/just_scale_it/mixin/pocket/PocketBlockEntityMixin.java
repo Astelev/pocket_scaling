@@ -26,7 +26,8 @@ public abstract class PocketBlockEntityMixin implements PocketEnergyOwner {
     @Inject(method="saveAdditional",at=@At("RETURN"))
     private void just_scale_it$writePocket(CompoundTag tag,HolderLookup.Provider registries,CallbackInfo ci) {
         if(!PocketRules.present()||just_scale_it$pocketData==null)return;
-        PocketIntegration.syncEnergy((BlockEntity)(Object)this);
+        // Saving may run while this chunk is being unloaded. Never discover capabilities
+        // or rebase storage here: persist the factor maintained by normal IO/resize sync.
         tag.putDouble("AeroutilsPocketFE",just_scale_it$pocketData.savedFactor);
     }
 }

@@ -66,8 +66,8 @@ public final class PocketIntegration {
         }finally{SYNCING.set(false);}
     }
     private static boolean syncSide(BlockEntity be,Direction side) {
-        var storage=be.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK,be.getBlockPos(),side);
-        var fluid=be.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,be.getBlockPos(),side);
+        var storage=be.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK,be.getBlockPos(),be.getBlockState(),be,side);
+        var fluid=be.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,be.getBlockPos(),be.getBlockState(),be,side);
         if(fluid!=null)((PocketEnergyOwner)be).just_scale_it$pocketEnergy().bindFluid(be,fluid);
         if(storage instanceof EnergyScaleAdapter scaled){scaled.sync();return true;}
         return false;

@@ -219,7 +219,7 @@ sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
 
 // Regression entry points run without launching Minecraft.
 tasks.named('test',Test){failOnNoDiscoveredTests=false}
-['PocketBalance','PocketPhysicalStorage','ShrinkCosts','PocketSchematic','Exemption'].each { name ->
+['PocketBalance','PocketPhysicalStorage','ShrinkCosts','PocketSchematic','Exemption','PocketSaveSafety'].each { name ->
     def regression=tasks.register("test${name}",JavaExec){
         dependsOn tasks.named('testClasses')
         classpath=sourceSets.test.runtimeClasspath
